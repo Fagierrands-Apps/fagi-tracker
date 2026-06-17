@@ -31,7 +31,11 @@ app.get('/', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
-  res.json({ status: 'healthy' });
+  res.json({ status: 'healthy', timestamp: new Date().toISOString() });
+});
+
+app.get('/test', (req, res) => {
+  res.json({ message: 'Backend is working!' });
 });
 
 // Routes
