@@ -51,11 +51,10 @@ initWebSocket(server);
 // Start server
 async function start() {
   try {
-    // Test database connection
+    // Test database connection (but don't fail if it doesn't connect)
     const dbConnected = await testConnection();
     if (!dbConnected) {
-      console.error('Failed to connect to database');
-      process.exit(1);
+      console.warn('⚠️  Database not connected - some features may not work');
     }
 
     server.listen(config.port, () => {
@@ -63,6 +62,7 @@ async function start() {
 🚀 Server running on port ${config.port}
 📡 WebSocket available at ws://localhost:${config.port}/ws
 🌍 Environment: ${config.nodeEnv}
+${dbConnected ? '✅ Database connected' : '⚠️  Database not connected'}
       `);
     });
   } catch (error) {
